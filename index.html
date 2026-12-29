@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RilisHub — Portal Unduhan APK Resmi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --pill-bg: rgba(16, 185, 129, 0.14);
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --pill-bg: rgba(5, 150, 105, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(900px 420px at 10% -8%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(700px 380px at 92% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.25s, color 0.25s;
+    }
+    .announce {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 10px 16px; font-size: 13px; font-weight: 500;
+      background: linear-gradient(90deg, rgba(16,185,129,0.16), rgba(56,189,248,0.14));
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--accent); box-shadow: 0 0 12px var(--accent); flex-shrink: 0; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 24px 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 14px; background: #131e32;
+      border: 1px solid rgba(16,185,129,0.4); display: grid; place-items: center;
+      box-shadow: 0 10px 28px rgba(16,185,129,0.22);
+    }
+    .brand-name { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-ghost:disabled { opacity: .6; cursor: wait; transform: none; }
+    .hero { padding: 40px 0 24px; display: grid; gap: 16px; max-width: 760px; }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--pill-bg); color: var(--accent); border: 1px solid rgba(16,185,129,0.28);
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.35rem); line-height: 1.07; letter-spacing: -0.03em; font-weight: 800; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 60ch; }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 14px 0 22px; }
+    .search {
+      flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 14px; padding: 13px 16px; font-size: 14px;
+      outline: none; font-family: inherit;
+    }
+    .search:focus { border-color: var(--accent); }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .chip.active { background: var(--accent); color: #022c22; border-color: var(--accent); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px; padding-bottom: 64px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 22px; display: flex; flex-direction: column; gap: 14px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px); border-color: rgba(16,185,129,0.5);
+      box-shadow: 0 18px 36px rgba(2, 6, 23, 0.24);
+    }
+    .card-top { display: flex; gap: 14px; align-items: flex-start; }
+    .app-icon {
+      width: 54px; height: 54px; border-radius: 16px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 19px; color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .app-icon > * { grid-area: 1 / 1; }
+    .app-icon img { width: 100%; height: 100%; border-radius: inherit; }
+    .card-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+      background: var(--pill-bg); color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .pkg { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); word-break: break-all; margin-top: 2px; }
+    .desc { font-size: 13.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      background: var(--surface-2); color: var(--text); padding: 5px 10px; border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .card-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 4px; }
+    .btn-dl {
+      flex: 1; text-decoration: none; text-align: center; font-weight: 700; font-size: 14px;
+      padding: 12px 16px; border-radius: 13px; background: var(--accent); color: #022c22;
+      transition: filter 0.2s, transform 0.15s;
+    }
+    .btn-dl:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 56px 20px;
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 22px;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 38px; text-align: center;
+      font-size: 13px; color: var(--muted);
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); display: none;
+      align-items: center; justify-content: center; padding: 20px; z-index: 40;
+      backdrop-filter: blur(4px);
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px; display: grid; gap: 14px; max-height: 85vh; overflow: auto;
+    }
+    .sha {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 10px 12px;
+      background: var(--surface-2); border-radius: 12px; word-break: break-all; color: var(--muted);
+      border: 1px solid var(--border);
+    }
+  </style>
+
+  <style id="rilishub-ads-css">
+    .rh-ad{box-sizing:border-box;width:100%;max-width:100%;margin:18px auto;padding:10px 8px;text-align:center;overflow:hidden;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+    .rh-ad-label{display:block;margin:0 0 6px;color:var(--muted);font:10px/1.4 system-ui,sans-serif;letter-spacing:.08em}
+    .rh-ad iframe{max-width:100%;border:0}
+    .rh-ad-300{min-height:250px;max-width:336px}
+    .rh-ad-responsive .rh-ad-mobile{display:block}
+    .rh-ad-responsive .rh-ad-desktop{display:none}
+    @media(min-width:768px){.rh-ad-responsive .rh-ad-mobile{display:none}.rh-ad-responsive .rh-ad-desktop{display:block}}
+    .rh-ad-native{min-height:90px}
+    .rh-ad-slot{display:flex;justify-content:center;align-items:center;min-height:50px}
+    .rh-ad-160{max-width:180px;min-height:320px}
+    .rh-ad-468{max-width:488px;min-height:80px}
+    .rh-ad-728{max-width:748px;min-height:110px}
+    .rh-ad-320{max-width:340px;min-height:70px}
+    .rh-ad-160,.rh-ad-468,.rh-ad-728,.rh-ad-320{display:none}
+    @media(min-width:768px){.rh-ad-728{display:block}}
+    @media(min-width:1000px){.rh-ad-160{display:block}}
+    @media(max-width:767px){.rh-ad-320{display:block}}
+    @media(min-width:768px) and (max-width:999px){.rh-ad-468{display:block}}
+  </style>
+
+</head>
+<body>
+  <div class="announce" id="announceBar">
+    <span class="dot"></span>
+    <span id="announceText">Semua tautan APK dikelola &amp; diverifikasi langsung dari RilisHub Admin.</span>
+  </div>
+
+  <aside class="rh-ad rh-ad-300" aria-label="Iklan"><span class="rh-ad-label">IKLAN</span><div id="container-e3ff427ec66cd00ee89529976a451295"></div><script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/e3ff427ec66cd00ee89529976a451295"></script></aside>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="2"/>
+            <path d="M12 7V15M12 15L8.5 11.5M12 15L15.5 11.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name" id="siteTitle">RilisHub</div>
+          <div class="brand-sub">APK RELEASE PORTAL</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a id="supportBtn" class="btn-ghost" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Bantuan</a>
+        <button class="btn-ghost" id="refreshBtn" type="button">Muat Ulang</button>
+        <button class="btn-ghost" id="themeBtn" type="button">Tema Terang</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="sync-pill"><span class="dot"></span><span id="syncStatus">Menghubungkan ke Cloud Firestore...</span></div>
+      <h1>Unduh Aplikasi Resmi Versi Terbaru</h1>
+      <p id="siteTagline">Pusat unduhan APK resmi yang cepat, aman, dan selalu diperbarui langsung oleh admin melalui aplikasi RilisHub.</p>
+    </section>
+
+    <aside class="rh-ad rh-ad-responsive" aria-label="Iklan"><span class="rh-ad-label">IKLAN</span>
+      <div class="rh-ad-320 rh-ad-slot"><script>atOptions={'key':'86bc4ae3fa981df2780f9541fd67b81d','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync="false" src="https://bellnewyork.org/22/86bc4ae3fa981df2780f9541fd67b81d"></script></div>
+      <div class="rh-ad-468 rh-ad-slot"><script>atOptions={'key':'e6bfb85d042d29f9e33ee854070164e9','format':'iframe','height':60,'width':468,'params':{}};</script><script data-cfasync="false" src="https://bellnewyork.org/22/e6bfb85d042d29f9e33ee854070164e9"></script></div>
+      <div class="rh-ad-728 rh-ad-slot"><script>atOptions={'key':'37b45389903ed4592dfb50aaa809e8d9','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync="false" src="https://bellnewyork.org/22/37b45389903ed4592dfb50aaa809e8d9"></script></div>
+    </aside>
+    <div class="controls">
+      <input class="search" id="searchInput" type="search" placeholder="Cari nama aplikasi, versi, atau package name..." />
+      <div class="chips" id="categoryChips"></div>
+    </div>
+
+    <main class="grid" id="appsGrid"></main>
+
+    <aside class="rh-ad rh-ad-160" aria-label="Iklan"><span class="rh-ad-label">IKLAN</span><div class="rh-ad-slot"><script>atOptions={'key':'c6f901ba180e7907c9ba330348f96f41','format':'iframe','height':300,'width':160,'params':{}};</script><script data-cfasync="false" src="https://bellnewyork.org/22/c6f901ba180e7907c9ba330348f96f41"></script></div></aside>
+    <aside class="rh-ad rh-ad-300" aria-label="Iklan"><span class="rh-ad-label">IKLAN</span><div class="rh-ad-slot"><script>atOptions={'key':'23c09776784957c9120d7ab4b59b2973','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" src="https://bellnewyork.org/22/23c09776784957c9120d7ab4b59b2973"></script></div></aside>
+    <footer>
+      Ditenagai oleh <strong>RilisHub</strong> &bull; Daftar aplikasi disinkronkan real-time dari dashboard admin.
+    </footer>
+  </div>
+
+  <div class="modal-bg" id="detailModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <h2 id="modalTitle" style="font-size:20px;"></h2>
+        <button class="btn-ghost" id="closeModal" type="button">Tutup</button>
+      </div>
+      <div class="meta" id="modalMeta"></div>
+      <p id="modalDesc" style="font-size:14px;color:var(--muted);white-space:pre-line;"></p>
+      <div id="modalChangelogWrap" style="display:none;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;text-transform:uppercase;color:var(--accent);">Catatan Pembaruan</div>
+        <p id="modalChangelog" style="font-size:13.5px;color:var(--text);white-space:pre-line;"></p>
+      </div>
+      <div id="modalShaWrap" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted);">Checksum SHA-256</span>
+          <button class="btn-ghost" id="copyShaBtn" type="button" style="padding:5px 10px;font-size:11px;">Salin</button>
+        </div>
+        <div class="sha" id="modalSha"></div>
+      </div>
+      <a class="btn-dl" id="modalDownload" target="_blank" rel="noopener noreferrer">Download APK</a>
+    </div>
+  </div>
+
+  <script>
+    const PROJECT_ID = "kerjamudah";
+    const FIREBASE_API_KEY = "AIzaSyAabv2co67g_-D1E3O9USPfCK2I2Xyr8bc";
+    const DATABASE_ID = "(default)";
+    // Firestore REST treats the special default database ID as a literal path segment.
+    const DATABASE_PATH = DATABASE_ID === "(default)" ? "(default)" : encodeURIComponent(DATABASE_ID);
+    const OWNER_UID = new URLSearchParams(location.search).get("owner") || "";
+    const CAT_LABELS = {
+      ALL: "Semua",
+      PRODUCTIVITY: "Produktivitas",
+      UTILITY: "Utilitas",
+      FINANCE: "Keuangan",
+      MEDIA: "Media",
+      GAME: "Game",
+      SOCIAL: "Sosial",
+      EDUCATION: "Edukasi",
+      OTHER: "Lainnya"
+    };
+
+    let apps = [];
+    let activeCat = "ALL";
+    let activeSha = "";
+    let isLoadingApps = false;
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+    function safeUrl(u) {
+      return /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "#";
+    }
+    function iconImg(url) {
+      const m = String(url || "").trim().match(/^(https:\/\/github\.com\/[^\/]+\/[^\/]+\/releases\/download\/apk-[^\/]+\/)[^\/]+\.apk/);
+      return m ? `<img src="${esc(m[1])}icon.png" alt="" onload="this.previousSibling.remove();this.parentNode.style.background='transparent'" onerror="this.remove()">` : "";
+    }
+    function initials(name) {
+      const parts = String(name || "A").trim().split(/\s+/);
+      return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase() || "A";
+    }
+    function fromFsVal(v) {
+      if (!v) return "";
+      if ("stringValue" in v) return v.stringValue;
+      if ("booleanValue" in v) return v.booleanValue;
+      if ("integerValue" in v) return Number(v.integerValue);
+      return "";
+    }
+
+    function renderChips() {
+      const used = ["ALL", ...new Set(apps.map(a => a.category || "OTHER"))];
+      const box = document.getElementById("categoryChips");
+      box.innerHTML = used.map(cat =>
+        `<button type="button" class="chip ${activeCat === cat ? "active" : ""}" data-cat="${esc(cat)}">${esc(CAT_LABELS[cat] || cat)}</button>`
+      ).join("");
+      box.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderChips();
+          renderApps();
+        });
+      });
+    }
+
+    function renderApps() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = apps.filter(a => {
+        const matchCat = activeCat === "ALL" || (a.category || "OTHER") === activeCat;
+        const hay = [a.name, a.packageName, a.version, a.description].join(" ").toLowerCase();
+        return matchCat && (!q || hay.includes(q));
+      });
+      const grid = document.getElementById("appsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty"><strong>Belum ada aplikasi yang tayang.</strong><br/>Tambahkan dan aktifkan status Tayang pada dashboard admin RilisHub untuk menampilkannya di sini.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((a, idx) => {
+        const color = /^#[0-9a-f]{6}$/i.test(a.accentColor || "") ? a.accentColor : "#10B981";
+        const badge = a.badgeText ? `<span class="badge">${esc(a.badgeText)}</span>` : "";
+        const pkg = a.packageName ? `<div class="pkg">${esc(a.packageName)}</div>` : "";
+        return `<article class="card">
+          <div class="card-top">
+            <div class="app-icon" style="background:${esc(color)}"><span>${esc(initials(a.name))}</span>${iconImg(a.downloadUrl)}</div>
+            <div style="min-width:0;flex:1;">
+              <div class="card-title"><span>${esc(a.name)}</span>${badge}</div>
+              ${pkg}
+            </div>
+          </div>
+          <p class="desc">${esc(a.description || "Aplikasi Android siap diunduh langsung.")}</p>
+          <div class="meta">
+            <span class="pill">v${esc(a.version)}</span>
+            <span class="pill">${esc(a.fileSize)}</span>
+            <span class="pill">${esc(a.minAndroid || "Android 8.0+")}</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-dl" href="${esc(safeUrl(a.downloadUrl))}" target="_blank" rel="noopener noreferrer">Download APK</a>
+            <button class="btn-ghost" type="button" data-idx="${idx}">Detail</button>
+          </div>
+        </article>`;
+      }).join("");
+      grid.querySelectorAll("[data-idx]").forEach(btn => {
+        btn.addEventListener("click", () => openModal(filtered[Number(btn.dataset.idx)]));
+      });
+    }
+
+    function openModal(a) {
+      document.getElementById("modalTitle").textContent = a.name || "";
+      document.getElementById("modalMeta").innerHTML =
+        `<span class="pill">v${esc(a.version)}</span>` +
+        `<span class="pill">${esc(a.fileSize)}</span>` +
+        `<span class="pill">${esc(a.minAndroid || "Android 8.0+")}</span>`;
+      document.getElementById("modalDesc").textContent = a.description || "Tidak ada deskripsi tambahan.";
+      const clWrap = document.getElementById("modalChangelogWrap");
+      if (a.changelog) {
+        clWrap.style.display = "block";
+        document.getElementById("modalChangelog").textContent = a.changelog;
+      } else {
+        clWrap.style.display = "none";
+      }
+      const shaWrap = document.getElementById("modalShaWrap");
+      activeSha = a.checksumSha256 || "";
+      if (activeSha) {
+        shaWrap.style.display = "block";
+        document.getElementById("modalSha").textContent = activeSha;
+      } else {
+        shaWrap.style.display = "none";
+      }
+      document.getElementById("modalDownload").href = safeUrl(a.downloadUrl);
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    async function loadSiteSettings(ownerId) {
+      const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(PROJECT_ID)}/databases/${DATABASE_PATH}/documents`;
+      let doc = null;
+      if (ownerId) {
+        const res = await fetch(`${base}/site_settings/${encodeURIComponent(ownerId)}?key=${encodeURIComponent(FIREBASE_API_KEY)}`, { cache: "no-store" });
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error("Pengaturan website gagal dimuat (HTTP " + res.status + ").");
+        doc = await res.json();
+      } else {
+        // Public page discovers the single published settings document itself;
+        // no owner UID query parameter or manual URL configuration is required.
+        const res = await fetch(`${base}:runQuery?key=${encodeURIComponent(FIREBASE_API_KEY)}`, {
+          method: "POST",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            structuredQuery: {
+              from: [{ collectionId: "site_settings" }],
+              where: { fieldFilter: { field: { fieldPath: "publicVisible" }, op: "EQUAL", value: { booleanValue: true } } },
+              limit: 1
+            }
+          })
+        });
+        if (!res.ok) throw new Error("Pengaturan publik gagal dimuat (HTTP " + res.status + ").");
+        const rows = await res.json();
+        const row = rows.find(item => item && item.document && item.document.fields);
+        doc = row ? row.document : null;
+      }
+      const f = doc && doc.fields;
+      if (!f) return null;
+
+      const title = fromFsVal(f.siteTitle);
+      const tagline = fromFsVal(f.siteTagline);
+      const announcement = fromFsVal(f.announcement);
+      const supportUrl = fromFsVal(f.supportUrl);
+      const accent = fromFsVal(f.accentColor);
+      if (title) {
+        document.getElementById("siteTitle").textContent = title;
+        document.title = `${title} — Portal Unduhan APK`;
+      }
+      if (tagline) document.getElementById("siteTagline").textContent = tagline;
+      const announceBar = document.getElementById("announceBar");
+      if (announcement) {
+        document.getElementById("announceText").textContent = announcement;
+        announceBar.style.display = "flex";
+      } else {
+        announceBar.style.display = "none";
+      }
+      const supportBtn = document.getElementById("supportBtn");
+      if (supportUrl && /^https?:\/\//i.test(supportUrl)) {
+        supportBtn.href = supportUrl;
+        supportBtn.style.display = "inline-block";
+      } else {
+        supportBtn.style.display = "none";
+      }
+      if (/^#[0-9a-f]{6}$/i.test(accent)) {
+        document.documentElement.style.setProperty("--accent", accent);
+      }
+      return { publicVisible: fromFsVal(f.publicVisible) !== false };
+    }
+
+    async function loadPublishedApps() {
+      if (isLoadingApps) return;
+      isLoadingApps = true;
+      const status = document.getElementById("syncStatus");
+      const refreshBtn = document.getElementById("refreshBtn");
+      const previousApps = apps;
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "Memuat...";
+      status.textContent = "Menyinkronkan katalog terbaru...";
+      const endpoint = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(PROJECT_ID)}/databases/${DATABASE_PATH}/documents:runQuery?key=${encodeURIComponent(FIREBASE_API_KEY)}`;
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            structuredQuery: {
+              from: [{ collectionId: "apps" }],
+              where: {
+                fieldFilter: {
+                  field: { fieldPath: "published" },
+                  op: "EQUAL",
+                  value: { booleanValue: true }
+                }
+              }
+            }
+          })
+        });
+        if (!res.ok) {
+          const errorBody = await res.json().catch(() => null);
+          const detail = errorBody?.error?.message || errorBody?.message || res.statusText || "Tidak ada detail dari Firestore.";
+          throw new Error("Katalog APK gagal dimuat (HTTP " + res.status + "): " + detail);
+        }
+        const rows = await res.json();
+        const firestoreError = rows.find(row => row && row.error);
+        if (firestoreError) throw new Error(firestoreError.error.message || "Firestore menolak permintaan katalog.");
+
+        const fetchedApps = rows
+          .filter(row => row.document && row.document.fields)
+          .map(row => {
+            const f = row.document.fields;
+            const parts = row.document.name.split("/");
+            return {
+              id: parts[parts.length - 1],
+              ownerId: fromFsVal(f.ownerId),
+              name: fromFsVal(f.name),
+              packageName: fromFsVal(f.packageName),
+              version: fromFsVal(f.version),
+              fileSize: fromFsVal(f.fileSize),
+              downloadUrl: fromFsVal(f.downloadUrl),
+              category: fromFsVal(f.category) || "OTHER",
+              description: fromFsVal(f.description),
+              changelog: fromFsVal(f.changelog),
+              minAndroid: fromFsVal(f.minAndroid) || "Android 8.0+",
+              checksumSha256: fromFsVal(f.checksumSha256),
+              accentColor: fromFsVal(f.accentColor) || "#10B981",
+              badgeText: fromFsVal(f.badgeText),
+              downloadCount: fromFsVal(f.downloadCount) || 0
+            };
+          });
+
+        // The public homepage has no admin session. Resolve the settings document
+        // from the ownerId on a published release, while preserving an explicit ?owner= override.
+        const ownerId = OWNER_UID || fetchedApps.find(item => item.ownerId)?.ownerId || "";
+        const settings = await loadSiteSettings(ownerId);
+        apps = fetchedApps.filter(item => !ownerId || item.ownerId === ownerId);
+
+        if (settings && settings.publicVisible === false) {
+          apps = [];
+          status.textContent = "Website sedang dinonaktifkan oleh admin.";
+          renderChips();
+          renderApps();
+          return;
+        }
+
+        status.textContent = `${apps.length} aplikasi tersedia live`;
+        renderChips();
+        renderApps();
+      } catch (error) {
+        console.error("RilisHub sync error:", error);
+        status.textContent = error.message || "Tidak dapat terhubung ke Cloud Firestore";
+        // Keep the last successful catalog visible if a refresh temporarily fails.
+        apps = previousApps;
+        if (apps.length === 0) {
+          renderChips();
+          renderApps();
+        }
+      } finally {
+        isLoadingApps = false;
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = "Muat Ulang";
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderApps);
+    document.getElementById("refreshBtn").addEventListener("click", loadPublishedApps);
+    document.getElementById("closeModal").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+    document.getElementById("detailModal").addEventListener("click", e => { if (e.target.id === "detailModal") e.currentTarget.classList.remove("open"); });
+    document.getElementById("copyShaBtn").addEventListener("click", async () => {
+      if (activeSha && navigator.clipboard) {
+        await navigator.clipboard.writeText(activeSha);
+        document.getElementById("copyShaBtn").textContent = "Tersalin";
+        setTimeout(() => document.getElementById("copyShaBtn").textContent = "Salin", 1500);
+      }
+    });
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.dataset.theme === "dark" ? "light" : "dark";
+      html.dataset.theme = next;
+      document.getElementById("themeBtn").textContent = next === "dark" ? "Tema Terang" : "Tema Gelap";
+    });
+
+    // Iklan hanya dibuka saat tombol Download ditekan; unduhan APK tetap berjalan.
+    const AD_URL = "https://ardance.org/4/7e6f707ba3e40783a8e73f6489e94609";
+    document.addEventListener("click", e => {
+      const link = e.target.closest("a.btn-dl");
+      if (!link || !/^https?:/i.test(link.href) || link.getAttribute("href") === "#") return;
+      // APK dari GitHub diunduh di tab yang sama, sehingga tab baru dipakai untuk iklan.
+      if (/^https:\/\/github\.com\/.+\/releases\/download\//i.test(link.href)) link.removeAttribute("target");
+      else link.target = "_blank";
+      window.open(AD_URL, "_blank", "noopener,noreferrer");
+    });
+
+    loadPublishedApps();
+  </script>
+</body>
+</html>
